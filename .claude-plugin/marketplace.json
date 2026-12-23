@@ -9,12 +9,15 @@
     {
       "name": "spellbook",
       "source": "./plugins/spellbook",
-      "description": "Claude Code workflows for Laravel, React, and Vue teams on Jira and GitHub: jira-ticket-workflow, do-a-code-review, and ticket-test-report.",
+      "description": "Engineering workflows that orchestrate pstack, Superpowers, and Ponytail: brainstorm, implement, lean, review, and qa, from specs in Jira, GitLab, GitHub, Notion, or a local Spec Kit.",
       "category": "productivity",
       "tags": [
         "code-review",
         "pull-request",
+        "spec-driven-development",
         "jira",
+        "gitlab",
+        "notion",
         "qa",
         "testing",
         "laravel",

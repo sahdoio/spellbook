@@ -25,9 +25,22 @@ Spellbook is a personal toolkit, but changes still go through the same checks.
 4. Keep safety rules and approval gates in `SKILL.md` itself, not only in references.
 5. Document it in `README.md` (the Spells table, a section under Workflows, and the Stack support and Integrations tables), and add its files to `plugins/spellbook/README.md`.
 
+## Delegate to a companion skill
+
+Spells call third-party skills (pstack, Superpowers, Ponytail) only through the rules in `plugins/spellbook/references/companions.md`.
+
+1. Add the skill to the table in `companions.md`, with its plugin's install command.
+2. Name it by its full id (`<plugin>:<skill>`) at the exact step of the spell that uses it, and write the fallback the spell runs when it isn't installed.
+3. Never let the companion skill take an external action or commit: the spell's gate decides.
+4. Make sure the spell's output lists it under the companion skills used or skipped.
+
+## Add a spec source
+
+Add a detection row and a read rule to `plugins/spellbook/references/spec-sources.md`. Every spell that takes a spec picks it up from there.
+
 ## Add a stack to the code review
 
-1. Create `plugins/spellbook/skills/do-a-code-review/references/<stack>-review.md` with the checklist, and the static-analysis and test commands. Follow the shape of `backend-review.md`: inspect the project first, and report only new errors.
+1. Create `plugins/spellbook/skills/review/references/<stack>-review.md` with the checklist, and the static-analysis and test commands. Follow the shape of `backend-review.md`: inspect the project first, and report only new errors.
 2. Add a bullet under "4.2 Stack-specific review" in that skill's `SKILL.md` saying when to read the new file.
 3. Update the Stack support table in `README.md`.
 

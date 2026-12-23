@@ -56,5 +56,5 @@
   <!-- Wordmark -->
   <text x="236" y="118" font-size="76" font-weight="800" letter-spacing="-1.5"><tspan class="ink">Spell</tspan><tspan class="red">book</tspan></text>
   <text x="240" y="158" font-size="21" class="tagline">Claude Code workflows for Laravel, React &amp; Vue teams</text>
-  <text x="240" y="190" font-size="16" class="mono prompt">jira ticket → plan → git worktree → PR review → test report</text>
+  <text x="240" y="190" font-size="16" class="mono prompt">spec → brainstorm → implement → lean → review → qa</text>
 </svg>
