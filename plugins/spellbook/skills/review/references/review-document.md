@@ -5,9 +5,9 @@ After every review, write a Markdown document that a developer can read later, w
 - What was checked, how, and with what result.
 - How to fix each finding.
 
-The review shown in chat (and optionally posted to GitHub) stays concise. This document is the detailed companion.
+The review shown in chat (and optionally posted to the PR/MR) stays concise. This document is the detailed companion.
 
-Write it in the chosen language. Keep code, identifiers, commands, paths, and Jira keys in English.
+Write it in the chosen language. Keep code, identifiers, commands, paths, and spec ids such as Jira keys in English.
 
 ## Rules
 
@@ -25,10 +25,11 @@ Write it in the chosen language. Keep code, identifiers, commands, paths, and Ji
 
 | | |
 | --- | --- |
-| **PR** | <link or "none"> |
+| **PR/MR** | <link or "none"> |
 | **Branch** | `<head>` → `<base>` |
 | **Commit reviewed** | `<head-sha>` |
-| **Jira** | <KEY and link, or "not available: reason"> |
+| **Spec** | <source and id with link, or "not available: reason"> |
+| **Lenses** | <companion lenses run; lenses not run and why> |
 | **Workspace** | <current folder / worktree path, and any local changes> |
 | **Date** | <YYYY-MM-DD> |
 | **Verdict** | <Approve / Approve with suggestions / Changes requested> |
@@ -52,10 +53,10 @@ Write it in the chosen language. Keep code, identifiers, commands, paths, and Ji
 - **How:** `gh pr view …`, `git status --short`, `git worktree add …`
 - **Result:** <branch, commit, worktree path, any local changes or branch mismatch>
 
-### 2. Requirements (Jira)
-- **What:** Read the ticket and extracted the requirements and acceptance criteria.
+### 2. Requirements (spec)
+- **What:** Read the spec and extracted the requirements and acceptance criteria.
 - **How:** <MCP tool or source used>
-- **Result:** <requirements list, or why Jira was unavailable and what was used instead>
+- **Result:** <requirements list, or why the spec was unavailable and what was used instead>
 
 ### 3. Requirements coverage
 - **Result:** <table or list: each requirement → met / partly met / missing, with the location of the evidence>
@@ -80,6 +81,11 @@ Write it in the chosen language. Keep code, identifiers, commands, paths, and Ji
 - **How:** `<exact commands>`
 - **Result:** <passed / failed / errors / not run, with reasons>
 - **Coverage:** <important scenarios that are not covered>
+
+### 9. Companion lenses
+- **How:** <companion skills invoked and on which code (workspace or `FETCH_HEAD`, diff range)>
+- **Result:** <findings kept, merged, or dropped per lens; each finding below is tagged with the lenses that found it>
+- **Lenses not run:** <lens and reason, or "none">
 
 ## Findings and possible solutions
 

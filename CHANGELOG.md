@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-23
+
+Spellbook becomes an orchestrator: each spell keeps its gates and reports and delegates engineering steps to companion plugins when they are installed.
+
+### Added
+
+- `brainstorm` spell (`/spellbook:brainstorm`): idea or spec to agreed design, through `superpowers:brainstorming` with Spellbook overrides, or a built-in loop.
+- `lean` spell (`/spellbook:lean`): over-engineering and AI-slop review of a diff or the whole repository (`--repo`), through `ponytail:ponytail-review` / `ponytail:ponytail-audit` and `pstack:deslop`, with a report in `./reports/` and approved cuts only.
+- Companion plugins: [pstack](https://github.com/michael-denyer/pstack-claude), [Superpowers](https://github.com/obra/superpowers), and [Ponytail](https://github.com/DietrichGebert/ponytail). Rules in `references/companions.md`: user > Spellbook gates > companion skills, check before invoking, fallback when missing, and report what ran.
+- Spec sources: Jira, GitLab, GitHub issues and project items, Notion, local Spec Kit folders, Markdown files, and pasted text (`references/spec-sources.md`).
+- `implement` uses `pstack:how`, `pstack:blast-radius`, `pstack:architect`, `superpowers:writing-plans` (or Spec Kit `plan.md`/`tasks.md`), `pstack:tdd`, `pstack:deslop`, `ponytail:ponytail-review`, and `superpowers:verification-before-completion`, and now builds and verifies after the approval gate. Plans are saved to `./reports/plan-<spec-id>-<date>.md`.
+- `review` runs companion lenses (`pstack:thermos`, `superpowers:requesting-code-review`, `ponytail:ponytail-review`) and merges their verified findings into its report. It also reviews GitLab merge requests.
+- `qa` posts results back to any spec source that supports comments, after approval.
+
+### Changed
+
+- **Breaking:** spells renamed. `jira-ticket-workflow` → `implement`, `do-a-code-review` → `review`, `ticket-test-report` → `qa`.
+- README, plugin README, CONTRIBUTING, manifests, and logo describe the new flow: spec → brainstorm → implement → lean → review → qa.
+- README no longer describes the repository as private.
+
 ## [1.1.0] - 2026-10-14
 
 ### Added

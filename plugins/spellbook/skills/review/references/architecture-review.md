@@ -12,7 +12,7 @@ Inspect:
 - **Unnecessary complexity.** Code that can be simpler without losing behavior, dead code, and duplicated logic that already exists in the codebase.
 - **Inappropriate abstractions.** Interfaces with one implementation and no clear reason, premature generalization, and leaky abstractions.
 - **Comments.** Excessively verbose comments, or comments that look AI-generated and restate what the code says. Prefer self-documenting code. Keep comments that explain *why*.
-- **TODOs.** Every **new** TODO must reference a Jira ticket, for example:
+- **TODOs.** Every **new** TODO must reference a tracked item (Jira key, issue number, or the project's convention), for example:
   ```php
   // TODO GROW-1234: Handle retry logic
   ```

@@ -1,6 +1,6 @@
 # Review output format
 
-Write the review in the language the user chose. Keep code, identifiers, commands, and Jira keys in English.
+Write the review in the language the user chose. Keep code, identifiers, commands, and spec ids such as Jira keys in English.
 
 ## Structure
 
@@ -49,9 +49,10 @@ Document each item, including when something was skipped and why:
 
 - **Workspace:** current folder or temporary worktree (path), any branch mismatch, and uncommitted changes.
 - **Branch and commit:** target branch, base branch, and the head commit SHA reviewed.
-- **Jira:** ticket key, whether it was accessible, and what was read (description, acceptance criteria, comments). If unavailable, say so and say what was used instead.
+- **Spec:** source (Jira, GitLab, GitHub, Notion, Spec Kit, file) and id, whether it was accessible, and what was read (description, acceptance criteria, comments). If unavailable, say so and say what was used instead.
 - **Requirements coverage:** summary of met, partly met, and missing requirements.
 - **Architecture review:** short assessment.
+- **Companion lenses:** which ran (`pstack:thermos`, `superpowers:requesting-code-review`, `ponytail:ponytail-review`), how many of their findings were kept, merged, or dropped, and **Lenses not run** with the reason for each.
 - **Static analysis:** commands run, results, how new errors were separated from existing ones (baseline method), and any limitations.
 - **Tests executed:** commands run, with pass, fail, error, and not-run counts or details.
 - **Test coverage assessment:** important scenarios that are not covered.
@@ -59,9 +60,9 @@ Document each item, including when something was skipped and why:
 
 If no issues were found, say so clearly and state the limits of the checks above.
 
-## Formatting a GitHub comment
+## Formatting a PR/MR comment
 
-When posting to GitHub (only after explicit approval):
+When posting to GitHub or GitLab (only after explicit approval):
 
 - Start with the summary and a one-line count per severity, for example `Critical: 1 · Important: 2 · Suggestions: 3`.
 - For long reviews, wrap each section in a `<details>` block, and leave Critical Issues expanded:
